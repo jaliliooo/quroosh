@@ -1,14 +1,16 @@
 @extends('layout.main')
-@section('title', trans('general.about-us'))
+@section('title', $section->seo_title ? $section->seo_title : trans('general.about-us'))
+@section('meta_description',$section->meta_description ? $section->meta_description : setting('site.description'))
+@section('meta_keywords',$section->meta_keywords ? $section->meta_keywords : setting('site.keywords'))
 @section('content')
 
     <!--<< Breadcrumb Section Start >>-->
     <div class="breadcrumb-wrapper bg-cover" style="background-image: url({{ Voyager::image($page->image) }});">
         <div class="border-shape">
-            <img src="{{ asset('assets/img/element.png') }}" alt="shape-img">
+            <img data-src="{{ asset('assets/img/element.png') }}" >
         </div>
         <div class="line-shape">
-            <img src="{{ asset('assets/img/line-element.png') }}" alt="shape-img">
+            <img data-src="{{ asset('assets/img/line-element.png') }}" >
         </div>
         <div class="container">
             <div class="page-heading">

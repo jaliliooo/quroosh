@@ -1,31 +1,7 @@
 @if(isset($isHome) && $isHome == true)
     <!-- Preloader Start -->
     <div id="preloader" class="preloader">
-        <div class="animation-preloader">
-            <div class="spinner">
-            </div>
-            <div class="txt-loading">
-            <span data-text-preloader="A" class="letters-loading">
-               A
-            </span>
-                <span data-text-preloader="R" class="letters-loading">
-               R
-            </span>
-                <span data-text-preloader="K" class="letters-loading">
-               K
-            </span>
-                <span data-text-preloader="A" class="letters-loading">
-               A
-            </span>
-                <span data-text-preloader="N" class="letters-loading">
-               N
-            </span>
-                <span data-text-preloader="PRO" class="letters-loading">
-               PRO
-            </span>
-            </div>
-            <p class="text-center">{{ trans('general.loading') }}</p>
-        </div>
+
         <div class="loader">
             <div class="row">
                 <div class="col-3 loader-section section-{{ app()->currentLocale() == 'ar' ? 'right' : 'left' }}">
@@ -73,20 +49,45 @@
                                             <a href="{{ route('home') }}">{{ trans('general.home') }}</a>
                                         </li>
                                         <li>
-                                            <a href="{{ route('quroosh') }}">{{ trans('general.quroosh') }}</a>
-                                        </li>
-                                        <li>
                                             <a href="{{ route('products') }}">{{ trans('general.products') }}</a>
-                                        </li>
-                                        <li>
-                                            <a href="{{ route('customer.service') }}">{{ trans('general.customer-service') }}</a>
                                         </li>
                                         <li>
                                             <a href="{{ route('page.details',['about-us']) }}">{{ trans('general.about-us') }}</a>
                                         </li>
                                         <li>
+                                            <a href="{{ route('partner.index') }}">{{ trans('general.become-partner') }}</a>
+                                        </li>
+                                        <li>
                                             <a href="{{ route('blog.all') }}">{{ trans('general.blog') }}</a>
                                         </li>
+                                        <li>
+                                            <a href="{{ route('career') }}">{{ trans('career.career') }}</a>
+                                        </li>
+                                        <li>
+                                            <a href="{{ route('contact') }}">{{ trans('general.contact-us') }}</a>
+                                        </li>
+                                        @if(isset($isCareer) && $isCareer == true)
+
+                                            @if ((Session::get('email')))
+                                                @php
+                                                    $username = explode('@', Session::get('email'))[0];
+                                                    echo '<div class="dropdown" style="position:absolute;z-index:1000000;padding-top:10px;">';
+                                                    echo '<button class="dropdown-btn">' . $username . '</button>';
+                                                    echo '<div class="dropdown-content">';
+                                                    @endphp
+                                                    <a href="{{ route('career.career_dashboard') }}" class="nav-link"> <i class="fa-solid fa-table-cells-large"></i> {{ trans('career.dashboard') }}</a>
+                                                    <a href="{{ route('career.career_logout') }}" class="nav-link"> <i class="fa-solid fa-power-off"></i> {{ trans('career.logout') }}</a>
+                                                    @php
+                                                    echo '</div>';
+                                                    echo '</div>';
+                                                @endphp
+                                            @else
+                                                <li>
+                                                    <a href="{{ route('login') }}#login" class="btn">{{ trans('career.sign-in') }}</a>
+                                                </li>
+                                            @endif
+
+                                        @endif
                                     </ul>
                                 </nav>
                             </div>

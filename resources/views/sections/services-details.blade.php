@@ -4,6 +4,14 @@
 @section('meta_description',$section->meta_description ? $section->meta_description : setting('site.description'))
 @section('meta_keywords',$section->meta_keywords ? $section->meta_keywords : setting('site.keywords'))
 
+@section('meta_tags')
+@if($section->features)
+    @foreach($section->features as $ky => $feature)
+        <meta name="keywords" content="{{$feature->meta_keywords}}">
+        <meta name="description" content="{{$feature->meta_description}}" />
+    @endforeach
+@endif
+@endsection
 @section('content')
     <!--<< Breadcrumb Section Start >>-->
     @php
@@ -11,10 +19,10 @@
     @endphp
     <div class="breadcrumb-wrapper bg-cover" style="background-image: url({{ Voyager::image($media_banner) }});">
         <div class="border-shape">
-            <img src="{{ asset('assets/img/element.png') }}" alt="shape-img">
+            <img data-src="{{ asset('assets/img/element.png') }}" >
         </div>
         <div class="line-shape">
-            <img src="{{ asset('assets/img/line-element.png') }}" alt="shape-img">
+            <img data-src="{{ asset('assets/img/line-element.png') }}" >
         </div>
         <div class="container">
             <div class="page-heading">
@@ -53,9 +61,9 @@
                 <div class="title-wrap mb-45">
                     <div class="section-title">
                         <div class="subtitle">
-                            <img src="{{ asset('assets/img/icon/arrowLeft.svg') }}" alt="icon">
+                            <img data-src="{{ asset('assets/img/icon/arrowLeft.svg') }}" alt="icon">
                             <span> {{ trans('general.system-features') }}</span>
-                            <img src="{{ asset('assets/img/icon/arrowRight.svg') }}" alt="icon">
+                            <img data-src="{{ asset('assets/img/icon/arrowRight.svg') }}" alt="icon">
                         </div>
                         <h2 class="title">{{ trans('general.elevating-businesses-with-it-ingenuity') }}</h2>
                     </div>
@@ -76,7 +84,7 @@
                                     <div class="swiper-slide">
                                         <div class="service-card style1">
                                             <div class="icon">
-                                                <img src="{{ Voyager::image($feature->icon) }}"
+                                                <img data-src="{{ Voyager::image($feature->icon) }}"
                                                      alt="icon">
                                             </div>
                                             <div class="body">
@@ -87,10 +95,12 @@
                                                     <a href="{{ $link }}">{{ $feature->getTranslatedAttribute('title') }}</a>
                                                 </h3>
                                                 <p>{{ $feature->getTranslatedAttribute('description') }}</p>
+                                                @if($link !='#')
                                                 <a href="{{ $link }}" class="link-btn style1">
                                                     {{ trans('general.read-more') }} <i
                                                         class="fa-regular fa-chevrons-{{ app()->getLocale() == 'ar' ? 'Left' : 'Right' }}"></i>
                                                 </a>
+                                                @endif
                                             </div>
                                         </div>
                                     </div>
@@ -102,7 +112,5 @@
             </div>
         </div>
     </section>
-
-    @include('sections.pricing')
 
 @endsection

@@ -141,7 +141,7 @@
                     <div class="link-wrapper">
                         <a href="{{ route('page.details',['terms-condition']) }}">{{ trans('general.terms-and-conditions') }}</a>
                         <a href="{{ route('page.details',['privacy-policy']) }}">{{ trans('general.privacy-policy') }}</a>
-                        <a href="{{ route('contact') }}">{{ trans('general.contact-us') }}</a>
+                        <a href="{{ route('customer.service') }}">{{ trans('general.customer-service') }}</a>
                     </div>
                 </div>
             </div>

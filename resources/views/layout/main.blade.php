@@ -15,7 +15,7 @@
 
     <meta name="keywords" content="@yield('meta_keywords',setting('site.keywords'))">
     <meta name="description" content="@yield('meta_description',setting('site.description'))">
-
+    @yield('meta_tags')
     <!-- ======== Page title ============ -->
     <title>Arkan Pro &#8211; أركان الاحتراف | @yield('title', setting('site.title'))</title>
 
@@ -48,14 +48,26 @@
     <link rel="stylesheet" href="{{ asset('assets/css/nice-select.css') }}">
     <!--<< Main.css >>-->
     @if(app()->getLocale() == 'ar')
-        <link rel="stylesheet" href="{{ asset('assets/css/rtl-main.css') }}">
+        <link rel="stylesheet" href="{{ asset('assets/css/rtl-main.css') }}?3">
     @else
         <link rel="stylesheet" href="{{ asset('assets/css/main.css') }}">
     @endif
+
+    <!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-PR99ZJWC');</script>
+<!-- End Google Tag Manager -->
+
 </head>
 
 <body>
-
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PR99ZJWC"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
 @include('layout.header')
 @yield('content')
 @include('layout.footer')
@@ -84,6 +96,19 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@18.2.1/build/css/intlTelInput.css"/>
 <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@18.2.1/build/js/intlTelInput.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@18.2.1/build/js/utils.js"></script>
+
+<!-- cdnjs -->
+<script type="text/javascript" src="//cdnjs.cloudflare.com/ajax/libs/jquery.lazy/1.7.9/jquery.lazy.min.js"></script>
+<script type="text/javascript" src="//cdnjs.cloudflare.com/ajax/libs/jquery.lazy/1.7.9/jquery.lazy.plugins.min.js"></script>
+<script>
+    $(document).ready(function () {
+        $("img").lazy({
+            effect: "fadeIn",
+            effectTime: 1000,
+            threshold: 200
+        });
+    });
+</script>
 
 <!--<< Main.js >>-->
 <script src="{{ asset('assets/js/main.js') }}"></script>

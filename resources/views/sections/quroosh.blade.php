@@ -4,40 +4,88 @@
 @section('meta_description',$section->meta_description ? $section->meta_description : setting('site.description'))
 @section('meta_keywords',$section->meta_keywords ? $section->meta_keywords : setting('site.keywords'))
 
+@section('meta_tags')
+@if($section->features)
+    @foreach($section->features as $ky => $feature)
+        <meta name="keywords" content="{{$feature->meta_keywords}}">
+        <meta name="description" content="{{$feature->meta_description}}" />
+    @endforeach
+@endif
+@if($pricing)
+    @foreach($pricing as $plane)
+        <meta name="keywords" content="{{$plane->meta_keywords}}">
+        <meta name="description" content="{{$plane->meta_description}}" />
+    @endforeach
+@endif
+@if($slider)
+    @foreach($slider as $slide)
+        <meta name="keywords" content="{{$slide->meta_keywords}}">
+        <meta name="description" content="{{$slide->meta_description}}" />
+    @endforeach
+@endif
+@endsection
+
 @section('content')
-    <!--<< Breadcrumb Section Start >>-->
-    @php
-        $media_banner = $section->file_media_path_original ?? null;
-    @endphp
-    <div class="breadcrumb-wrapper bg-cover" style="background-image: url({{ Voyager::image($media_banner) }});">
-        <div class="border-shape">
-            <img src="{{ asset('assets/img/element.png') }}" alt="shape-img">
-        </div>
-        <div class="line-shape">
-            <img src="{{ asset('assets/img/line-element.png') }}" alt="shape-img">
-        </div>
-        <div class="container">
-            <div class="page-heading">
-                <h1 class="wow fadeInUp" data-wow-delay=".3s">{{ $section->getTranslatedAttribute('title') }}</h1>
-                <ul class="breadcrumb-items wow fadeInUp" data-wow-delay=".5s">
-                    <li>
-                        <a href="{{ route('home') }}">
-                            {{ trans('general.home') }}
-                        </a>
-                    </li>
-                    <li>
-                        <i class="fas fa-chevron-{{ app()->getLocale() == 'ar' ? 'left': 'right' }}"></i>
-                    </li>
-                    <li>
-                        {{ trans('general.services') }}
-                    </li>
-                </ul>
+    <!-- Hero Section Start -->
+    <section class="hero-section space hero-3">
+        <div class="swiper hero-slider">
+            <div class="swiper-wrapper">
+                @foreach($slider as $slide)
+                    <div class="swiper-slide">
+                        <div class="slider-image bg-cover"
+                             style="background-image: url('{{ Voyager::image($slide->bk_image) }}');">
+                        </div>
+                        <div class="container">
+                            <div class="row g-4 align-items-center">
+                                <div class="col-lg-7">
+                                    <div class="hero-content">
+                                        <h5>{{ $slide->getTranslatedAttribute('sub_title') }}</h5>
+                                        <h1>
+                                            {{ $slide->getTranslatedAttribute('title') }}
+                                        </h1>
+                                        <p>
+                                            {!! $slide->getTranslatedAttribute('body') !!}
+                                        </p>
+                                        <div class="hero-button">
+                                            @if(!is_null($slide->external_link) && $slide->external_link != '')
+                                                <a href="{{ $slide->external_link }}" class="theme-btn hover-white">
+                                                    {{ trans('slider.explore-more')}}
+                                                    <i class="fa-solid fa-arrow-{{ app()->getLocale() == 'ar' ? 'left' : 'right' }}-long"></i>
+                                                </a>
+                                            @endif
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-lg-5">
+                                    @if($slide->type == 'VIDEO' || $slide->type == 'IMAGE')
+                                        <div class="hero-thumb style2">
+                                            @if($slide->type == 'VIDEO')
+                                                <div class="video-box">
+                                                    <a href="{{ $slide->media }}"
+                                                       class="play-btn popup-video">
+                                                        <img class="rotate360" data-src="{{ asset('assets/img/shape/heroShape2_1.png') }}"
+                                                             alt="{{ $slide->getTranslatedAttribute('title')  }}">
+                                                    </a>
+                                                </div>
+                                            @else
+                                                <img data-src="{{ Voyager::image($slide->file_media_path_original) }}"
+                                                     alt="{{ $slide->getTranslatedAttribute('title')  }}">
+                                            @endif
+                                        </div>
+                                    @elseif($slide->type == 'FORM')
+                                        @include('sections.slider-form')
+                                    @endif
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                @endforeach
             </div>
         </div>
-    </div>
+    </section>
 
     <!-- Project Section Start -->
-    <section class="Project-details-section fix section-padding">
+    <section class="Project-details-section fix ">
         <div class="container">
             <div class="service-details-items">
                 <div class="details-content">
@@ -47,15 +95,15 @@
         </div>
 
     </section>
-    <section class="service-section space fix">
+    <section class="service-section  fix">
         <div class="service-container-wrapper style1">
             <div class="container">
                 <div class="title-wrap mb-45">
                     <div class="section-title">
                         <div class="subtitle">
-                            <img src="{{ asset('assets/img/icon/arrowLeft.svg') }}" alt="icon">
+                            <img data-src="{{ asset('assets/img/icon/arrowLeft.svg') }}" alt="icon">
                             <span> {{ trans('general.system-features')  }} </span>
-                            <img src="{{ asset('assets/img/icon/arrowRight.svg') }}" alt="icon">
+                            <img data-src="{{ asset('assets/img/icon/arrowRight.svg') }}" alt="icon">
                         </div>
                         <h2 class="title">{{ trans('general.elevating-businesses-with-it-ingenuity') }}</h2>
                     </div>
@@ -76,7 +124,7 @@
                                     <div class="swiper-slide">
                                         <div class="service-card style1">
                                             <div class="icon">
-                                                <img src="{{ Voyager::image($feature->icon) }}"
+                                                <img data-src="{{ Voyager::image($feature->icon) }}"
                                                      alt="icon">
                                             </div>
                                             <div class="body">
@@ -87,9 +135,11 @@
                                                     <a href="{{ $link }}">{{ $feature->getTranslatedAttribute('title') }}</a>
                                                 </h3>
                                                 <p>{{ $feature->getTranslatedAttribute('description') }}</p>
+                                                @if($link !='#')
                                                 <a href="{{ $link }}" class="link-btn style1">
                                                     {{ trans('general.read-more') }} <i class="fa-regular fa-chevrons-{{ app()->getLocale() == 'ar' ? 'Left' : 'Right' }}"></i>
                                                 </a>
+                                                @endif
                                             </div>
                                         </div>
                                     </div>

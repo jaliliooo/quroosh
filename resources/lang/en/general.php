@@ -26,6 +26,13 @@ return [
     'terms-and-conditions' => 'Terms & Condition',
     'privacy-policy' => 'Privacy Policy ',
     'share' => 'Share',
+    'career' => 'Career',
+    'active' => 'Active',
+    'category' => 'Category',
+    'job-type' => 'Job Type',
+    'expired' => 'Expired',
+    'search-keywords' => 'Search Keywords',
+    'jobs-listing-results' => 'Jobs Listing Results',
     'talk-to-us' => 'TALK TO US',
     'how-may-we-help-you' => 'How May We Help You!'
 ];

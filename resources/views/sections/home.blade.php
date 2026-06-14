@@ -1,5 +1,38 @@
 @extends('layout.main')
+@section('meta_tags')
+@if($testimonials)
+    @foreach($testimonials as $testimonial)
+        <meta name="keywords" content="{{$testimonial->meta_keywords}}">
+        <meta name="description" content="{{$testimonial->meta_description}}" />
+    @endforeach
+@endif
+@if($clients)
+    @foreach($clients as $client)
+        <meta name="keywords" content="{{$client->meta_keywords}}">
+        <meta name="description" content="{{$client->meta_description}}" />
+    @endforeach
+@endif
+@if($slider)
+    @foreach($slider as $slide)
+        <meta name="keywords" content="{{$slide->meta_keywords}}">
+        <meta name="description" content="{{$slide->meta_description}}" />
+    @endforeach
+@endif
+@if($partners)
+    @foreach($partners as $partner)
+        <meta name="keywords" content="{{$partner->meta_keywords}}">
+        <meta name="description" content="{{$partner->meta_description}}" />
+    @endforeach
+@endif
+@if($pricing)
+    @foreach($pricing as $plane)
+        <meta name="keywords" content="{{$plane->meta_keywords}}">
+        <meta name="description" content="{{$plane->meta_description}}" />
+    @endforeach
+@endif
+@endsection
 @section('title', trans('general.home'))
+
 @section('content')
     <!-- Hero Section Start -->
     <section class="hero-section  hero-3">
@@ -38,12 +71,12 @@
                                                 <div class="video-box">
                                                     <a href="{{ $slide->media }}"
                                                        class="play-btn popup-video">
-                                                        <img class="rotate360" src="{{ asset('assets/img/shape/heroShape2_1.png') }}"
+                                                        <img class="rotate360" data-src="{{ asset('assets/img/shape/heroShape2_1.png') }}"
                                                              alt="{{ $slide->getTranslatedAttribute('title')  }}">
                                                     </a>
                                                 </div>
                                             @else
-                                                <img src="{{ Voyager::image($slide->file_media_path_original) }}"
+                                                <img data-src="{{ Voyager::image($slide->file_media_path_original) }}"
                                                      alt="{{ $slide->getTranslatedAttribute('title')  }}">
                                             @endif
                                         </div>
@@ -65,9 +98,9 @@
             <div class="container">
                 <div class="title-wrap mb-45">
                     <div class="section-title">
-                        <div class="subtitle"><img src="{{ asset('assets/img/icon/arrowLeft.svg') }}" alt="icon">
+                        <div class="subtitle"><img data-src="{{ asset('assets/img/icon/arrowLeft.svg') }}" alt="icon">
                             <span> {{ trans('general.our-services') }}</span>
-                            <img src="{{ asset('assets/img/icon/arrowRight.svg') }}" alt="icon">
+                            <img data-src="{{ asset('assets/img/icon/arrowRight.svg') }}" alt="icon">
                         </div>
                         <h4>{{ trans('general.elevating-businesses-with-it-ingenuity') }}</h4>
                     </div>
@@ -91,7 +124,7 @@
                                     <div class="swiper-slide">
                                         <div class="service-card style1">
                                             <div class="icon">
-                                                <img src="{{ Voyager::image($service->image) }}"
+                                                <img data-src="{{ Voyager::image($service->image) }}"
                                                      alt="icon">
                                             </div>
                                             <div class="body">
@@ -124,7 +157,7 @@
                         @foreach($partners as $partner)
                             <div class="swiper-slide">
                                 <div class="brand-image">
-                                    <img src="{{ Voyager::image($partner->logo) }}"
+                                    <img data-src="{{ Voyager::image($partner->logo) }}"
                                          alt="{{ $partner->title }}">
                                 </div>
                             </div>
@@ -134,57 +167,89 @@
             </div>
         </div>
     </div>
+    @if($section1)
+    <!-- About Section    S T A R T -->
+   <section class="about-section space fix bg-theme-color">
+      <div class="about-container-wrapper style1">
+         <div class="shape1"><img data-src="{{ asset('assets/img/shape/aboutShape1_1.png') }}" alt="shape"></div>
+        <div class="shape2"><img data-src="{{ asset('assets/img/shape/aboutShape1_2.png') }}" alt="shape"></div>
+        <div class="shape3"><img data-src="{{ asset('assets/img/shape/aboutShape1_3.png') }}" alt="shape"></div>
+         <div class="container">
+            <div class="row gy-5 gx-70">
+               <div class="col-xl-6">
+                  <div class="about-thumb">
+                     <div class="thumb1">
+                        <img class="img-custom-anim-left wow fadeInUp" data-wow-delay=".5s"
+                           src="{{ Voyager::image($section1->image_1) }}" alt="thumb">
 
-
-    @if($service)
-        <!-- About Section    S T A R T -->
-        <section class="about-section space fix bg-theme-color">
-            <div class="about-container-wrapper style1">
-                <div class="shape1"><img src="{{ asset('assets/img/shape/aboutShape1_1.png') }}" alt="shape"></div>
-                <div class="shape2"><img src="{{ asset('assets/img/shape/aboutShape1_2.png') }}" alt="shape"></div>
-                <div class="shape3"><img src="{{ asset('assets/img/shape/aboutShape1_3.png') }}" alt="shape"></div>
-                <div class="container">
-                    <div class="row gy-5 gx-70">
-                        <div class="col-xl-6">
-                            <div class="about-thumb">
-                                <div class="thumb1">
-                                    <img class="img-custom-anim-left wow fadeInUp" data-wow-delay=".5s"
-                                         src="{{ Voyager::image($service->image) }}" alt="thumb">
-
-                                    <!-- SVG Mask -->
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0"
-                                         style="position: absolute;">
-                                        <clipPath id="aboutThumbdMask1">
-                                            <path
-                                                d="M0 20C0 8.95431 8.9543 0 20 0H395.5C423.114 0 445.5 22.3858 445.5 50V72.5C445.5 100.114 467.886 122.5 495.5 122.5H520C547.614 122.5 570 144.886 570 172.5V321.5L562.197 537.223C561.808 547.98 552.975 556.5 542.21 556.5H20C8.95432 556.5 0 547.546 0 536.5V20Z"/>
-                                        </clipPath>
-                                    </svg>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-xl-6">
-                            <div class="about-content">
-                                <div class="section-title mxw-560">
-                                    <div class="subtitle text-white wow fadeInUp" data-wow-delay=".3s"><img
-                                            src="{{ asset('assets/img/icon/arrowLeftWhite.svg') }}" alt="icon">
-                                        <span
-                                            class="text-white"> {{ trans('general.our-services') }}
-                                        </span>
-                                        <img src="{{ asset('assets/img/icon/arrowRightWhite.svg') }}" alt="icon">
-                                    </div>
-                                    <h2 class="title text-white wow fadeInUp" data-wow-delay=".6s">
-                                        {{ $service->getTranslatedAttribute('title') }}
-                                    </h2>
-                                    <p class="mt-25 text-white wow fadeInUp" data-wow-delay=".5s">
-                                        {{ strip_tags($service->getTranslatedAttribute('description')) }}
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+                        <!-- SVG Mask -->
+                        <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position: absolute;">
+                           <clipPath id="aboutThumbdMask1">
+                              <path
+                                 d="M0 20C0 8.95431 8.9543 0 20 0H395.5C423.114 0 445.5 22.3858 445.5 50V72.5C445.5 100.114 467.886 122.5 495.5 122.5H520C547.614 122.5 570 144.886 570 172.5V321.5L562.197 537.223C561.808 547.98 552.975 556.5 542.21 556.5H20C8.95432 556.5 0 547.546 0 536.5V20Z" />
+                           </clipPath>
+                        </svg>
+                     </div>
+                     <div class="thumb2">
+                        <img class="img-custom-anim-top wow fadeInUp" data-wow-delay=".8s"
+                           src="{{ Voyager::image($section1->image_2) }}" alt="thumb">
+                     </div>
                 </div>
+               </div>
+               <div class="col-xl-6">
+                  <div class="about-content">
+                     <div class="section-title mxw-560">
+                        <div class="subtitle text-white wow fadeInUp" data-wow-delay=".3s"> <img
+                              src="assets/img/icon/arrowLeftWhite.svg" alt="icon"> <span class="text-white"> {{ $section1->getTranslatedAttribute('title') }}
+                           </span><img src="assets/img/icon/arrowRightWhite.svg" alt="icon"></div>
+                        <h2 class="title text-white wow fadeInUp" data-wow-delay=".6s">{{ $section1->getTranslatedAttribute('excerpt') }}
+                        </h2>
+                        <p class="mt-25 text-white wow fadeInUp" data-wow-delay=".5s">{{ $section1->getTranslatedAttribute('body') }}</p>
+                     </div>
+                     <div class="fancy-box-wrapper style2">
+                        <div class="fancy-box style2 wow fadeInUp" data-wow-delay=".3s">
+                           <div class="item">
+                              <div class="icon"><img src="{{ Voyager::image($section1->icon_1) }}" alt="icon"></div>
+                           </div>
+                           <div class="item">
+                              <h6>{{ $section1->item_1 }}</h6>
+                           </div>
+                        </div>
+                        <div class="fancy-box style2 wow fadeInUp" data-wow-delay=".5s">
+                           <div class="item">
+                              <div class="icon"><img src="{{ Voyager::image($section1->icon_2) }}" alt="icon"></div>
+                           </div>
+                           <div class="item">
+                              <h6>{{ $section1->item_2 }}</h6>
+                           </div>
+                        </div>
+                     </div>
+                     <div class="counter-box-wrapper style1">
+                        <div class="counter-box style1 wow fadeInUp" data-wow-delay=".3s">
+                           <h3>
+                              <span class="counter-number1">{{ $section1->counter_number_1 }}</span>
+                           </h3>
+                           <h6>{{ $section1->counter_name_1 }}</h6>
+                        </div>
+                        <div class="counter-box style1 wow fadeInUp" data-wow-delay=".5s">
+                           <h3>
+                              <span class="counter-number1">{{ $section1->counter_number_3 }}</span>
+                           </h3>
+                           <h6>{{ $section1->counter_name_2 }}</h6>
+                        </div>
+                        <div class="counter-box style1 wow fadeInUp" data-wow-delay=".8s">
+                           <h3>
+                              <span class="counter-number1">{{ $section1->counter_number_3 }}</span>
+                           </h3>
+                           <h6>{{ $section1->counter_name_3 }}</h6>
+                        </div>
+                     </div>
+                  </div>
+               </div>
             </div>
-        </section>
+         </div>
+      </div>
+   </section>
     @endif
 
     @if($products)
@@ -199,11 +264,19 @@
                         $count = 0;
                     @endphp
                     <div class="project-item-wrapper style1">
+                        <a class="project-item-card style1 {{ $count++ == 0 ? 'active' : '' }}"
+                               href="#portfolio-1000">
+                                <div class="project-icon">
+                                    <img data-src="{{ Voyager::image($section->icon) }}"
+                                         alt="{{ $section->getTranslatedAttribute('sub_title') }}">
+                                </div>
+                                <h5>{{ $section->getTranslatedAttribute('title') }}</h5>
+                            </a>
                         @foreach($products as $product)
                             <a class="project-item-card style1 {{ $count++ == 0 ? 'active' : '' }}"
                                href="#portfolio-{{ $product->id }}">
                                 <div class="project-icon">
-                                    <img src="{{ Voyager::image($product->icon) }}"
+                                    <img data-src="{{ Voyager::image($product->icon) }}"
                                          alt="{{ $product->getTranslatedAttribute('sub_title') }}">
                                 </div>
                                 <h5>{{ $product->getTranslatedAttribute('sub_title') }}</h5>
@@ -216,16 +289,43 @@
                     @endphp
 
                     <div class="project-wrapper style1">
+                        <div class="row gy-5 gx-60" id="portfolio-1000"
+                                 style="{{ $count++ == 0 ? 'display: flex' : 'display: none' }}">
+                                <div class="col-xl-4">
+                                    <div class="project-thumb img-custom-anim-left">
+                                        <img data-src="{{ Voyager::image($section->image) }}"
+                                             alt="{{ $section->getTranslatedAttribute('sub_title') }}">
+                                    </div>
+                                </div>
+                                <div class="col-xl-8">
+                                    <div class="project-content-wrapper style1">
+                                        <div class="project-content style1">
+                                            <div class="row">
+                                                <div class="col-xl-12">
+                                                    <div class="project-content-left">
+                                                        <h3>{{ $section->getTranslatedAttribute('title') }}</h3>
+                                                        <p class="text">{!! $section->excerpt !!}</p>
+                                                        <a href="{{ route('quroosh') }}" class="link-btn style1">
+                                                            {{ trans('general.read-more') }} <i
+                                                            class="fa-regular fa-chevrons-{{ app()->getLocale() == 'ar' ? 'Left' : 'Right' }}"></i>
+                                                        </a>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
                         @foreach($products as $product)
                             <div class="row gy-5 gx-60" id="portfolio-{{ $product->id }}"
                                  style="{{ $count++ == 0 ? 'display: flex' : 'display: none' }}">
-                                <div class="col-xl-5">
+                                <div class="col-xl-4">
                                     <div class="project-thumb img-custom-anim-left">
-                                        <img src="{{ Voyager::image($product->image) }}"
+                                        <img data-src="{{ Voyager::image($product->image) }}"
                                              alt="{{ $product->getTranslatedAttribute('sub_title') }}">
                                     </div>
                                 </div>
-                                <div class="col-xl-7">
+                                <div class="col-xl-8">
                                     <div class="project-content-wrapper style1">
                                         <div class="project-content style1">
                                             <div class="row">
@@ -233,6 +333,10 @@
                                                     <div class="project-content-left">
                                                         <h3>{{ $product->getTranslatedAttribute('title') }}</h3>
                                                         <p class="text">{!! $product->description !!}</p>
+                                                        <a href="{{ route('product.details',$product->slug) }}" class="link-btn style1">
+                                                            {{ trans('general.read-more') }} <i
+                                                            class="fa-regular fa-chevrons-{{ app()->getLocale() == 'ar' ? 'Left' : 'Right' }}"></i>
+                                                        </a>
                                                     </div>
                                                 </div>
                                             </div>
@@ -247,25 +351,24 @@
         </section>
     @endif
 
-    @include('sections.pricing')
-
+    @if($section2)
     <!-- Cta Section   S T A R T -->
-    <section class="cta-section space pb-0">
+    <section class="cta-section space ">
         <div class="container">
             <div class="cta-wrap style1 fix">
-                <div class="shape"><img src="{{ asset('assets/img/shape/ctaShape1_1.png') }}" alt="shape"></div>
+                <div class="shape"><img data-src="{{ asset('assets/img/shape/ctaShape1_1.png') }}" alt="shape"></div>
                 <div class="row gy-5">
                     <div class="col-xl-3">
                         <div class="cta-thumb img-custom-anim-left wow fadeInUp" data-wow-delay=".4s">
-                            <img src="{{ asset('assets/img/logo-light.png') }}" alt="thumb">
+                            <img data-src="{{ asset('assets/img/logo-light.png') }}" alt="thumb">
                         </div>
                     </div>
                     <div class="col-xl-6 d-flex align-items-center">
                         <div class="section-title">
-                            <div class="subtitle"><img src="{{ asset('assets/img/icon/arrowLeftWhite.svg') }}" alt="icon"> <span
-                                    class="text-white"> {{ trans('general.contact-us') }}
-                        </span><img src="{{ asset('assets/img/icon/arrowRightWhite.svg') }}" alt="icon"></div>
-                            <h2 class="title">{{ trans('general.expert-hosting') }}</h2>
+                            <div class="subtitle"><img data-src="{{ asset('assets/img/icon/arrowLeftWhite.svg') }}" alt="icon"> <span
+                                    class="text-white"> {{ $section2->getTranslatedAttribute('title') }}
+                        </span><img data-src="{{ asset('assets/img/icon/arrowRightWhite.svg') }}" alt="icon"></div>
+                            <h2 class="title">{{ $section2->getTranslatedAttribute('excerpt') }}</h2>
                         </div>
                     </div>
                     <div class="col-xl-3 d-flex align-items-center">
@@ -280,6 +383,7 @@
             </div>
         </div>
     </section>
+    @endif
 
     <!-- Testimonial Section   S T A R T -->
     <section class="testimonial-section space pb-0 fix wow fadeInUp" data-wow-delay=".5s" data-bg-src="{{ (session()->get('theme') != 'dark') ? asset('assets/img/bg/testimonialBg1_1.png') : '' }}">
@@ -289,9 +393,9 @@
                     <div class="col-12 d-flex justify-content-center">
                         <div class="section-title title-area mb-50 mx-auto">
                             <div class="subtitle d-flex justify-content-center">
-                                <img src="{{ asset('assets/img/icon/arrowLeft.svg') }}" alt="icon">
+                                <img data-src="{{ asset('assets/img/icon/arrowLeft.svg') }}" alt="icon">
                                 <span>{{ trans('general.testimonial') }}</span>
-                                <img src="{{ asset('assets/img/icon/arrowRight.svg') }}" alt="icon">
+                                <img data-src="{{ asset('assets/img/icon/arrowRight.svg') }}" alt="icon">
                             </div>
                             <h2 class="title text-center">{{ trans('general.latest-client-feedback') }}</h2>
                         </div>
@@ -310,7 +414,7 @@
                                         <div class="profile-box">
                                             @if($testimonial->avatar)
                                             <div class="testi-thumb">
-                                                <img src="{{ Voyager::image($testimonial->avatar) }}" alt="{{ $testimonial->getTranslatedAttribute('name') }}">
+                                                <img data-src="{{ Voyager::image($testimonial->avatar) }}" alt="{{ $testimonial->getTranslatedAttribute('name') }}">
                                             </div>
                                             @endif
                                             <div class="testi-content">
@@ -320,11 +424,11 @@
                                             </div>
                                         </div>
                                         <div class="quote">
-                                            <img class="darkQuote" src="{{ asset('assets/img/icon/quoteIconDark.png') }}" alt="icon">
-                                            <img class="whiteQuote" src="{{ asset('assets/img/icon/quoteIconWhite.png') }}" alt="icon">
+                                            <img class="darkQuote" data-src="{{ asset('assets/img/icon/quoteIconDark.png') }}" alt="icon">
+                                            <img class="whiteQuote" data-src="{{ asset('assets/img/icon/quoteIconWhite.png') }}" alt="icon">
                                         </div>
                                         <div class="shape3_1">
-                                            <img src="{{ asset('assets/img/shape/testimonialShape3_1.png') }}" alt="shape">
+                                            <img data-src="{{ asset('assets/img/shape/testimonialShape3_1.png') }}" alt="shape">
                                         </div>
                                     </div>
                                 </div>
@@ -344,9 +448,9 @@
                 <div class="title-wrap mb-45">
                     <div class="section-title">
                         <div class="subtitle">
-                            <img src="{{ asset('assets/img/icon/arrowLeft.svg') }}" alt="icon">
+                            <img data-src="{{ asset('assets/img/icon/arrowLeft.svg') }}" alt="icon">
                             <span>{{ trans('general.blog') }}</span>
-                            <img src="{{ asset('assets/img/icon/arrowRight.svg') }}" alt="icon">
+                            <img data-src="{{ asset('assets/img/icon/arrowRight.svg') }}" alt="icon">
                         </div>
                     </div>
                     <div class="arrow-btn text-end wow fadeInUp" data-wow-delay=".9s">
@@ -366,7 +470,7 @@
                                         <div class="blog-card style1 img-custom-anim-left wow fadeInUp"
                                              data-wow-delay=".4s">
                                             <div class="blog-card-thumb">
-                                                <img src="{{ Voyager::image($post->thumbnail('cropped')) }}"
+                                                <img data-src="{{ Voyager::image($post->thumbnail('cropped')) }}"
                                                      alt="{{ $post->getTranslatedAttribute('title') }}">
                                             </div>
                                             <div class="blog-card-body">
@@ -406,7 +510,7 @@
                         @foreach($clients as $client)
                             <div class="swiper-slide">
                                 <div class="brand-image">
-                                    <img src="{{ Voyager::image($client->image) }}"
+                                    <img data-src="{{ Voyager::image($client->image) }}"
                                          alt="{{ $client->title }}">
                                 </div>
                             </div>
